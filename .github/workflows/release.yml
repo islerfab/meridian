@@ -26,7 +26,7 @@ jobs:
           # Full history + tags: GoReleaser derives the version and changelog
           # range from git describe.
           fetch-depth: 0
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           # The snapshot job in ci.yml builds the same thing on main.
@@ -38,7 +38,7 @@ jobs:
       # version is the one path that verifies against the digest and stops.
       # Any other value makes it fetch the bootstrap anyway and check the
       # request against it, and the version becomes a pin no bot can see.
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Log in to ghcr.io (ko pushes via docker credentials)
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -50,7 +50,7 @@ jobs:
           distribution: goreleaser
           # Pinned because GoReleaser only ever runs on a tag: a range would
           # meet a new version for the first time in the middle of a release.
-          version: v2.20.2
+          version: v2.20.3
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
