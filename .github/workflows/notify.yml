@@ -3,6 +3,8 @@ name: Notify
 # A workflow rather than a repository webhook pointed at Discord's /github
 # endpoint: a webhook can only choose event types, not who triggered them, so
 # every Renovate PR and every push of the maintainer's own would post too.
+# A release trigger would never fire: GoReleaser publishes with GITHUB_TOKEN,
+# and GitHub starts no workflow for an event that token causes.
 on:
   issues:
     types: [opened, reopened]
@@ -18,8 +20,6 @@ on:
     types: [created]
   discussion_comment:
     types: [created]
-  release:
-    types: [published]
   watch:
     types: [started]
   fork:
@@ -28,12 +28,9 @@ permissions: {}
 
 jobs:
   discord:
-    # Releases come from the maintainer, so they are the one event that posts
-    # whoever caused it.
     if: >-
-      github.event_name == 'release' ||
-      (github.event.sender.type != 'Bot' &&
-       github.event.sender.login != github.repository_owner)
+      github.event.sender.type != 'Bot' &&
+      github.event.sender.login != github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -68,9 +65,6 @@ jobs:
                elif $event == "discussion_comment" then
                  {title: "Comment on discussion #\(.discussion.number): \(.discussion.title)",
                   url: .comment.html_url, text: .comment.body}
-               elif $event == "release" then
-                 {title: "Released \(.release.name // .release.tag_name)",
-                  url: .release.html_url, text: .release.body}
                elif $event == "watch" then
                  {title: "Starred, now at \(.repository.stargazers_count)",
                   url: $s.html_url, text: ""}
