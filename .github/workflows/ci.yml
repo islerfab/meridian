@@ -39,7 +39,7 @@ jobs:
       # one the runner image happens to ship. Renovate moves both pins together.
       - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
         with:
-          version: v4.3.2
+          version: v4.3.3
       - name: vet, lint, test, build
         run: go tool task ci
 
@@ -65,7 +65,7 @@ jobs:
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           distribution: goreleaser
-          version: v2.20.3
+          version: v2.20.7
           # A snapshot publishes nothing: ko loads the images into the runner's
           # Docker daemon instead of pushing them. Signing is skipped because it
           # needs the OIDC token only the release job is granted.

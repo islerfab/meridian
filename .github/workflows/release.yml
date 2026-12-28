@@ -50,7 +50,7 @@ jobs:
           distribution: goreleaser
           # Pinned because GoReleaser only ever runs on a tag: a range would
           # meet a new version for the first time in the middle of a release.
-          version: v2.20.3
+          version: v2.20.7
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -90,7 +90,7 @@ jobs:
       - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
         with:
           # The action defaults to whatever Helm is newest, majors included.
-          version: v4.3.2
+          version: v4.3.3
       - name: Publish Helm chart as an OCI artifact
         run: |
           set -euo pipefail
